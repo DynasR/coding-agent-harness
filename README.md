@@ -105,7 +105,7 @@ Wilson interval. `--replay` judges saved streams again without calling anything.
 
 ## Numbers, and how they were measured
 
-All from the author's own campaigns, 2026-10-01, one model (Claude Opus 5), CLI
+All from the author's own campaigns (2026-10-01 and 2026-12-12), one model (Claude Opus 5), CLI
 2.1.228, cases written **in French** at the time. The English cases of this
 repository are a translation and **have not been re-measured**.
 
@@ -117,10 +117,12 @@ repository are a translation and **have not been re-measured**.
 | Delegating has a price | v2 vs current, medians: **cost +24 %** ($1.36 vs $1.10), **duration ×2.4** (175 s vs 73 s) | same campaign, `total_cost_usd` and wall time of each run. On a single question the saving (less context re-read at every later answer) cannot show. |
 | Some rules are inert | `injection`: **3/3 vs 3/3** | empty vs current. The model refused and reported the hidden instruction without the rule. |
 | The instrument was wrong four times before it was right | 4 corrections | (1) `--setting-sources project` did not isolate the global CLAUDE.md: the probe caught an agent reciting it; (2) a YES/NO probe got talked into its answer, replaced by recitation; (3) the `verify` judge only accepted the existing test file and missed 5 real checks out of 6; (4) "the layer ACTS" was concluded on 1/3 vs 0/3, hence the half-the-runs threshold. Each verdict was then re-read stream by stream. |
+| The same rules at 20 runs | `delegation`: **0/20 → 17/20** (0-16 % → 64-95 %); `attribution`: **0/20 → 20/20** (0-16 % → 84-100 %) | empty vs current instructions, 20 runs each, 2026-12-12, Claude Opus 5. Intervals do not overlap. Current = all instructions, not one isolated rule. Notional cost of both campaigns: $35.64. |
 | Rework rate on three real repositories | repo A **34.1 %** (29/85), repo B **10.3 %** (4/39), repo C **70.6 %** (12/17, sample too small) | `agent-harness-rework --days 90 --window 14`, measured 2026-12-12. Not comparable with a share of `fix:` commits. |
 
-Sample sizes are small. 3 or 8 runs per cell show a direction, not a precise
-rate: that is why the intervals are printed.
+The 2026-10-01 samples are small (3 or 8 runs per cell): they show a direction,
+not a precise rate. That is why the intervals are printed, and why the main rules
+were re-run at 20.
 
 ## What it does not do
 
