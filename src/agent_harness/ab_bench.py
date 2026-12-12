@@ -603,9 +603,11 @@ def write_log(log, rows, order, verdicts, meta):
         "does it without the layer; *NOT APPLIED* = neither with nor without. Brackets: 95 % Wilson interval.\n")
     models = sorted({v["model"] for v in verdicts if v["model"]})
     cost = sum(v["cost"] or 0 for v in verdicts)
+    fps = meta["fingerprints"]
+    context = ", ".join(f"{short(v)} `{fps.get(v, '-')}`" for v in order)
     out = [head,
            f"\n## {meta['when']}: {meta['reps']} reps, model {', '.join(models) or '?'}, CLI {meta['cli']}\n",
-           f"Context: {', '.join(f'{short(v)} `{meta['fingerprints'].get(v, '-')}`' for v in order)}; "
+           f"Context: {context}; "
            f"notional cost ${cost:,.2f}; raw streams: `{meta['out']}`\n",
            "\n| case | rule | " + " | ".join(short(v) for v in order) + " | reading |",
            "|---|---|" + "---|" * len(order) + "---|"]
