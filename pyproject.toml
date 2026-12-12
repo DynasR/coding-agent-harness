@@ -1,0 +1,39 @@
+[project]
+name = "coding-agent-harness"
+version = "0.1.0"
+description = "Four small tools around a coding agent: a command guard hook, fingerprinted staged commits, an A/B bench for agent rules, and a rework rate."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["claude-code", "coding-agent", "hooks", "evaluation", "ai-agent", "git"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+agent-harness-guard = "agent_harness.command_guard:main"
+agent-harness-commit = "agent_harness.staged_commit:main"
+agent-harness-bench = "agent_harness.ab_bench:main"
+agent-harness-rework = "agent_harness.rework_rate:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
